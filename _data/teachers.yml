@@ -5,9 +5,9 @@ teachers:
       givenName: Lukas
       familyName: Waslowski
     contact:
-      email: bonn@tanzgefuehl.dance
+      email: wuppertal@tanzgefuehl.dance
     about:
-      location: Bonn
+      location: Wuppertal
       dances:
         - Standard/Latein
         - Discofox
