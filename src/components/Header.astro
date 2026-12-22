@@ -1,0 +1,39 @@
+---
+import Logo from "./Logo.astro";
+
+interface Props {
+    /** Show a link at the bottom of the hero image that leads to the main content. */
+    showBottomLink: boolean;
+}
+
+const { showBottomLink } = Astro.props;
+---
+
+<header>
+    <div class="first-section">
+        <a href="#-" tabindex="1" class="header-skip-link visually-hidden-focusable">Zum Inhalt springen</a>
+        <div class="hero-container image-1"></div>
+        <div class="branding-logo-container">
+            <span class="shape-outside-left"></span>
+            <span class="shape-outside-right"></span>
+            <h1 class="branding-logo">
+                <a href="/" aria-label="Tanzgefühl"><Logo innerOnly /></a>
+            </h1>
+            <ul class="compact-nav-items">
+                <li><a href="/impressum#kontakt">Kontakt</a></li>
+                <li><a href="/impressum#impressum">Impressum</a></li>
+                <li><a href="/datenschutz#datenschutz">Datenschutz</a></li>
+                <li><a href="/#privatstunden">Privatstunden</a></li>
+                <li><a href="/workshops/#workshops">Workshops</a></li>
+                <li><a href="/hochzeitstanz/#hochzeitstanz">Hochzeitstanz</a></li>
+            </ul>
+        </div>
+        {
+            showBottomLink && (
+                <div class="call-for-attention hero-bottom-link">
+                    <a href="#-" title="Weiter zum Inhalt"><span class="chevron-down"></span></a>
+                </div>
+            )
+        }
+    </div>
+</header>

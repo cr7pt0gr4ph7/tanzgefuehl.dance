@@ -1,0 +1,22 @@
+---
+import MailLink from "../components/MailLink.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="404 Fehler - Seite nicht gefunden" showHeroBottomLink={false}>
+  <div class="section">
+    <div class="container">
+      <h2 id="404--dokument-nicht-gefunden"><strong>404</strong> &ndash; Dokument nicht gefunden</h2>
+      <p class="lead-paragraph">Die von Ihnen angeforderte Seite existiert leider nicht.</p>
+      <p>
+        Wir bitten um Entschuldigung hierfür.
+        Vielleicht finden Sie ja über unsere <a href="/">Startseite</a> was Sie suchen?
+      </p>
+      <aside class="more-info-box bg-body-secondary">
+        <p><span>Haben Sie weitere Fragen, Kritik oder Anmerkungen zu unserem Angebot oder der Webseite?</span></p>
+        <p style="margin-top: -1rem;">Wir freuen uns, von Ihnen zu hören &mdash; schreiben Sie uns, und wir gehen auf Ihre Anliegen ein.</p>
+        <p><MailLink class="btn btn-black" subject="Impressum">Jetzt Kontakt aufnehmen!</MailLink></p>
+      </aside>
+    </div>
+  </div>
+</Layout>

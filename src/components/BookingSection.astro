@@ -1,0 +1,37 @@
+---
+import MailLink from "./MailLink.astro";
+---
+
+<div class="section bg-body-secondary" id="buchung">
+  <div class="container">
+    <p style="font-weight: 500;">
+      Die Buchung der Termine ist ganz komfortabel via E-Mail möglich. Bei Bedarf beraten sie auch gerne telefonisch:
+    </p>
+    <p style="text-align: center;">
+      <MailLink class="btn btn-warning" subject="Privatstunden-Anfrage: Ihre individuellen Wünsche">Jetzt Termin vereinbaren!</MailLink>
+      <a class="tel-link btn btn-success" href="tel:+4922852266895">Jetzt anrufen: 0228 / 522 668 95</a>
+    </p>
+    <p class="very-subtle-strong">
+      Wir senden Ihnen nach Bearbeitung eine Buchungsbestätigung per E-Mail zu.
+      Bei Bedarf melden wir uns gegebenenfalls telefonisch, wenn wir weitere Informationen brauchen, um Ihren persönlichen Moment bestmöglich vorzubereiten.
+      <strong>Sie haben weitere Fragen?</strong>
+      <MailLink subject="Rückruf-Anfrage: Ihre Telefonnummer">Vereinbaren Sie einen Rückruf</MailLink>, und wir melden uns bei Ihnen!
+    </p>
+    <hr />
+    {/*
+      Currently not displayed:
+
+      <p class="very-subtle-strong">
+        <strong>Tanzgefühl-Tipp #4:</strong>
+        Sie möchten eine Tanzstunde verschenken, haben aber noch keinen konkreten Termin?
+        Werfen Sie einen Blick auf unsere <a class="missing-link-marker">Gutscheine</a>!
+      </p>
+    */}
+    <p class="very-subtle-strong">
+      <strong>Tanzgefühl-Tipp #5:</strong>
+      Sie möchten Ihren Partnerin oder Partner mit einer Tanzstunde überraschen?
+      Lassen Sie es uns wissen, und wir planen gemeinsam mit Ihnen die Umsetzung.
+      Auf Wunsch sind auch individuelle Arrangements und Überraschungen zum Valentins-, Hochzeits- und Verlobungstag oder Geburtstag möglich.
+    </p>
+  </div>
+</div>

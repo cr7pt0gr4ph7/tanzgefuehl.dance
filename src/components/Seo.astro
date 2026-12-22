@@ -1,0 +1,42 @@
+---
+import { site } from "../data/site";
+
+interface Props {
+  title: string;
+  /** Use the full title, including the site name, for link previews as well. */
+  useFullPageTitle?: boolean;
+}
+
+const { title, useFullPageTitle = false } = Astro.props;
+
+const fullTitle = `${title} | ${site.title}`;
+const previewTitle = useFullPageTitle ? fullTitle : title;
+
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, (_, index) => (index ? "/" : ""));
+const url = new URL(path, Astro.site).href;
+const image = new URL(site.shareImage, Astro.site).href;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": path === "/" ? "WebSite" : "WebPage",
+  alternateName: site.seo.alternateNames,
+  headline: previewTitle,
+  image,
+  name: site.seo.name,
+  url,
+};
+---
+
+<title>{fullTitle}</title>
+<meta name="generator" content={Astro.generator} />
+<meta property="og:title" content={previewTitle} />
+<meta property="og:locale" content={site.locale} />
+<link rel="canonical" href={url} />
+<meta property="og:url" content={url} />
+<meta property="og:site_name" content={site.title} />
+<meta property="og:image" content={image} />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:title" content={previewTitle} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />

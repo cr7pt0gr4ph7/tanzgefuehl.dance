@@ -1,0 +1,25 @@
+---
+import MailLink from "../../components/MailLink.astro";
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Workshops">
+  <div class="section" id="workshops">
+    <div class="container">
+      <h1>Work&shy;shops</h1>
+      <p>
+        An dieser Stelle werden die nächsten Workshoptermine unseres Teams veröffentlicht.
+      </p>
+      <p>
+        Sie möchten selbst einen privaten oder öffentlichen Workshop veranstalten, und uns dafür buchen?
+        Nehmen Sie direkt <MailLink subject="Workshop-Anfrage für den DATUM | THEMA">mit uns Kontakt auf</MailLink> und wir erstellen Ihnen ein Angebot!
+      </p>
+      <div class="no-workshops-message alert alert-secondary">
+        <span class="custom-circle">
+          <i class="bi bi-person-arms-up"></i>
+        </span>
+        Aktuell sind uns keine Workshops bekannt. Schauen Sie demnächst nochmal rein!
+      </div>
+    </div>
+  </div>
+</Layout>
