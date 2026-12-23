@@ -14,4 +14,5 @@ npm run preview  # Serve the built site locally
 - `src/styles/`: Sass styles, based on Bootstrap.
 - `public/`: Images, fonts and other files that are published unchanged.
 
+Pull requests are type-checked and built, but not deployed.
 Every push to `main` is deployed to GitHub Pages.
