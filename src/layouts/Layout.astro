@@ -1,0 +1,45 @@
+---
+import "../styles/main.scss";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Seo from "../components/Seo.astro";
+import { site } from "../data/site";
+
+interface Props {
+  title: string;
+  /** Use the full title, including the site name, for link previews as well. */
+  useFullPageTitle?: boolean;
+  showHeroBottomLink?: boolean;
+  /** Scroll past the hero image shortly after the page has been opened. */
+  scrollToDefaultAnchor?: boolean;
+}
+
+const { title, useFullPageTitle = false, showHeroBottomLink = true, scrollToDefaultAnchor = true } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link href="/assets/css/bootstrap-icons.min.css" rel="stylesheet" />
+    <Seo title={title} useFullPageTitle={useFullPageTitle} />
+  </head>
+
+  <body>
+    <Header showBottomLink={showHeroBottomLink} />
+    <main id="-" role="main" data-scroll-to-default-anchor={String(scrollToDefaultAnchor)}>
+      <article>
+        <slot />
+      </article>
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/default-anchor";
+    </script>
+  </body>
+</html>

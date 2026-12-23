@@ -1,0 +1,13 @@
+---
+interface Props {
+  /** Render only the lettering, without the surrounding element. */
+  innerOnly?: boolean;
+  class?: string;
+}
+
+const { innerOnly = false, class: className = "branding-logo" } = Astro.props;
+const Wrapper = innerOnly ? Fragment : "span";
+const wrapperProps = innerOnly ? {} : { class: className, "aria-label": "Tanzgefühl" };
+---
+
+<Wrapper {...wrapperProps}><span class="branding-logo-tanz"><span class="branding-logo-t">T</span><span class="branding-logo-anz">anz</span></span><span class="branding-logo-gefuehl">ge<span class="branding-logo-fuehl">fühl</span></span></Wrapper>

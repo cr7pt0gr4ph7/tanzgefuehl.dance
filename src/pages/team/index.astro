@@ -1,0 +1,54 @@
+---
+import { teachers } from "../../data/teachers";
+import Layout from "../../layouts/Layout.astro";
+
+/** Formats a list as "1, 2 & 3". */
+function joinWithAmpersand(items: readonly string[]): string {
+  return [items.slice(0, -1).join(", "), ...items.slice(-1)].filter(Boolean).join(" & ");
+}
+---
+
+<Layout title="Unser Team">
+  <header id="team">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <h1>Unser Team</h1>
+        </div>
+      </div>
+    </div>
+  </header>
+  {
+    teachers.map(({ id, imageUrl, name, about }, index) => (
+      <section class="section team-member" id={id} itemscope itemtype="https://schema.org/ProfilePage">
+        <div class="container" itemprop="mainEntity" itemscope itemtype="https://schema.org/Person">
+          <div class="row">
+            {/* Alternate between displaying the image on the left and on the right side. */}
+            <div class:list={["col-lg-9 col-md-8", index % 2 === 0 ? "order-md-2" : "order-md-1"]}>
+              <h2 class="team-member-name" itemprop="name">
+                <span itemprop="givenName">{name.givenName}</span> <span itemprop="familyName">{name.familyName}</span>
+              </h2>
+              <div class="team-member-properties">
+                <span class="team-member-property"><span class="team-member-property-name">Standort:</span> <span class="team-member-property-value">{about.location}</span></span>
+                <span class="team-member-property-separator"> | </span>
+                <span class="team-member-property"><span class="team-member-property-name">Tänze:</span> <span class="team-member-property-value">{about.dances.join(", ")}</span></span>
+                <span class="team-member-property-separator"> | </span>
+                <span class="team-member-property"><span class="team-member-property-name">Spezialgebiet:</span> <span class="team-member-property-value">{joinWithAmpersand(about.specialities)}</span></span>
+              </div>
+              <div class="team-member-description" itemprop="description">
+                <p>{about.text.trim()}</p>
+              </div>
+            </div>
+            <div class:list={["col-lg-3 col-md-4", index % 2 === 0 ? "order-md-1" : "order-md-2"]}>
+              <div class="team-member-image circular-image enlarge-on-hover">
+                <div class="circular-image-inner">
+                  <img itemprop="image" src={imageUrl} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</Layout>
