@@ -1,4 +1,5 @@
 ---
+import { site } from "../data/site";
 import MailLink from "./MailLink.astro";
 ---
 
@@ -9,7 +10,7 @@ import MailLink from "./MailLink.astro";
     </p>
     <p style="text-align: center;">
       <MailLink class="btn btn-warning" subject="Privatstunden-Anfrage: Ihre individuellen Wünsche">Jetzt Termin vereinbaren!</MailLink>
-      <a class="tel-link btn btn-success" href="tel:+4922852266895">Jetzt anrufen: 0228 / 522 668 95</a>
+      <a class="tel-link btn btn-success" href={site.phone.href}>Jetzt anrufen: {site.phone.national}</a>
     </p>
     <p class="very-subtle-strong">
       Wir senden Ihnen nach Bearbeitung eine Buchungsbestätigung per E-Mail zu.

@@ -1,36 +1,40 @@
 ---
 import MailLink from "../components/MailLink.astro";
+import { site } from "../data/site";
 import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout title="Impressum">
-  <div class="section" id="impressum">
-    <div class="container">
-      <h1>Impres&shy;sum</h1>
-      <p class="narrow-line-spacing">Angaben gemäß Informationspflicht laut § 5 Telemediengesetz (TMG).</p>
-      <p class="narrow-line-spacing">
-        Lukas Waslowski | Tanzgefühl - Tanzunterricht mit Begeisterung<br>
-        Kothener Str. 1<br>
-        42285 Wuppertal<br>
-        Deutschland
-      </p>
-      <p class="narrow-line-spacing"><strong class="neutral">Tel.:</strong> <a class="tel-link" href="tel:+4920257498568">(+49) 202 / 574 985 68</a><br><strong class="neutral">E-Mail:</strong> <MailLink subject="Impressum" /></p>
-      <p class="narrow-line-spacing"><strong class="neutral">Berufsbezeichnung:</strong> Tanzlehrer</p>
-      <h2 id="haftung-links-webseite">Haftung für Links auf dieser Website</h2>
-      <p>
-        Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links.
-        Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.
-      </p>
-      <h2 id="urheberrechtshinweis">Urheberrechtshinweis</h2>
-      <p>Alle Inhalte dieser Webseite (Bilder, Fotos, Texte, Videos) unterliegen dem Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Schranken des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Urhebers. Sollten Sie Inhalte verwenden wollen, wenden Sie sich bitte an den Seitenbetreiber.
-      </p>
-      <h2 id="bildernachweis">Bildernachweis</h2>
-      <p>Die Bilder und Fotos auf dieser Webseite sind urheberrechtlich geschützt. Die Bilderrechte liegen bei:</p>
-      <ul>
-        <li>Fotografin <a href="https://www.stefanieneuhaus.de">Stefanie Neuhaus</a>, Bonn</li>
-        <li><a href="https://www.pexels.com/de-de/@cottonbro/">Cottonbro Studio</a></li>
-        <li><a href="https://www.pexels.com/de-de/@tima-miroshnichenko/">Tima Miroshnichenko</a></li>
-      </ul>
+  {/* Wraps the section, so that #kontakt and #impressum scroll to the same position. */}
+  <div id="kontakt">
+    <div class="section" id="impressum">
+      <div class="container">
+        <h1>Impres&shy;sum</h1>
+        <p class="narrow-line-spacing">Angaben gemäß Informationspflicht laut § 5 Telemediengesetz (TMG).</p>
+        <p class="narrow-line-spacing">
+          Lukas Waslowski | Tanzgefühl - Tanzunterricht mit Begeisterung<br>
+          Kothener Str. 1<br>
+          42285 Wuppertal<br>
+          Deutschland
+        </p>
+        <p class="narrow-line-spacing"><strong class="neutral">Tel.:</strong> <a class="tel-link" href={site.phone.href}>{site.phone.international}</a><br><strong class="neutral">E-Mail:</strong> <MailLink subject="Impressum" /></p>
+        <p class="narrow-line-spacing"><strong class="neutral">Berufsbezeichnung:</strong> Tanzlehrer</p>
+        <h2 id="haftung-links-webseite">Haftung für Links auf dieser Website</h2>
+        <p>
+          Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links.
+          Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.
+        </p>
+        <h2 id="urheberrechtshinweis">Urheberrechtshinweis</h2>
+        <p>Alle Inhalte dieser Webseite (Bilder, Fotos, Texte, Videos) unterliegen dem Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Schranken des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Urhebers. Sollten Sie Inhalte verwenden wollen, wenden Sie sich bitte an den Seitenbetreiber.
+        </p>
+        <h2 id="bildernachweis">Bildernachweis</h2>
+        <p>Die Bilder und Fotos auf dieser Webseite sind urheberrechtlich geschützt. Die Bilderrechte liegen bei:</p>
+        <ul>
+          <li>Fotografin <a href="https://www.stefanieneuhaus.de">Stefanie Neuhaus</a>, Bonn</li>
+          <li><a href="https://www.pexels.com/de-de/@cottonbro/">Cottonbro Studio</a></li>
+          <li><a href="https://www.pexels.com/de-de/@tima-miroshnichenko/">Tima Miroshnichenko</a></li>
+        </ul>
+      </div>
     </div>
   </div>
 </Layout>

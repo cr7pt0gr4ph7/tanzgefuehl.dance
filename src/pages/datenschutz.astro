@@ -1,5 +1,6 @@
 ---
 import MailLink from "../components/MailLink.astro";
+import { site } from "../data/site";
 import Layout from "../layouts/Layout.astro";
 ---
 
@@ -10,7 +11,7 @@ import Layout from "../layouts/Layout.astro";
       <p>Im Folgenden möchten wir Sie aufklären, wie Ihre Daten von uns verarbeitet werden.</p>
       <h6>Verantwortlich im Sinne der DSGVO ist:</h6>
       <p class="narrow-line-spacing">Lukas Waslowski, <br> Kothener Str. 1, <br>42285 Wuppertal, <br>Deutschland</p>
-      <p class="narrow-line-spacing"><strong class="neutral">Tel.:</strong> (+49) 228 / 522 668 95<br><strong class="neutral">E-Mail:</strong> <MailLink subject="Datenschutz" /></p>
+      <p class="narrow-line-spacing"><strong class="neutral">Tel.:</strong> {site.phone.international}<br><strong class="neutral">E-Mail:</strong> <MailLink subject="Datenschutz" /></p>
       <p>Sollten Sie per E-Mail oder über Kontaktformular mit uns Kontakt aufnehmen, werden die mitgeteilten Daten von uns gespeichert, um Ihr Anliegen zu bearbeiten.</p>
       <h6>Zu den verarbeiteten Daten zählen:</h6>
       <p class="narrow-line-spacing">Ihr Name <br>Ihre E-Mail-Adresse <br>Ihre Telefonnummer</p>

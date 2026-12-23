@@ -4,6 +4,11 @@ export const site = {
   lang: "de",
   locale: "de_DE",
   shareImage: "/assets/img/SharePreview.jpg",
+  phone: {
+    href: "tel:+4920257498568",
+    national: "0202 / 574 985 68",
+    international: "(+49) 202 / 574 985 68",
+  },
   /** Name and alternate names published as structured data for search engines. */
   seo: {
     name: "Tanzgefühl Tanzunterricht in Bonn",
